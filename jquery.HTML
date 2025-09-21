@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Intro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+      
+
+
+    body{
+        background-color: pink;
+        background: linear-gradient( to left,rgb(148, 148, 221) , pink);
+        animation: gradientmove 3s infinite;
+        background-size: 400% 400%;
+    }
+    @keyframes gradientmove{
+        0%{background-position:0% 50%;}
+        50%{
+            background-position: 100% 50%;
+        }
+        100%{
+            background-position: 0% 50%;
+        }
+    }
+    #greeting{
+        font-family: 'Dancing script' ;
+        margin-left: 98px;
+        margin-top: 60px;
+        font-size: 2.5rem;
+
+    }
+    #time{
+      
+        font-size: 3.5rem;
+        margin-left: 75px;
+        margin-top: 60px;
+        top: 15px;
+        font-family: 'orbitron' , sans serif;
+        text-shadow: 0 0  20px rgb(51, 49, 49) , 0 0 30px rgb(167, 167, 231);
+    }
+    .updateClock{
+        height: 350px;
+        width: 400px;
+        border: 1px solid black;
+        margin: 0 auto;
+        margin-top: 80px;
+        background-color: rgb(145, 145, 228);
+        border-radius: 50%;
+        box-shadow: 10px 20px 27px  rgb(148, 148, 194);
+        transition-duration: 0.5s;
+        transition-property: all;
+       
+    }
+    .updateClock:hover{
+        width: 410px;
+        height: 370px;
+        border-radius: 40%;
+    }
+
+</style>
+<body>
+
+
+    <div class="updateClock">
+        <h1 id="greeting">good afternoon</h1>
+        <div id="time">00:00:00</div>
+    </div>
+
+   
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> 
+    <script>
+
+        function get_time(){
+             let t = new Date();
+             let hour = t.getHours();
+             let minutes = t.getMinutes();
+             let seconds = t.getSeconds();
+
+
+             hour = hour < 10 ? "0" + hour : hour;
+             minutes= minutes < 10 ? "0" + minutes : minutes;
+            seconds= seconds < 10 ? "0" + seconds : seconds;
+
+
+
+             $('#time').text(`${hour}:${minutes}:${seconds}`);
+
+
+
+        let greetingText = "";
+        if( hour < 12){
+            greetingText = 'Good morning'
+
+        }else if (hour < 18){
+            greetingText = "Good Afternoon"
+
+        }else{
+            greetingText = "Good Evening"
+        }
+
+
+        $('#greeting').text(greetingText);
+
+
+        }
+
+        get_time();
+       
+
+
+
+        setInterval(get_time , 1000);
+
+
+       
+
+       
+
+
+
+
+
+
+       
+
+    </script>
+    
+</body>
+</html>
